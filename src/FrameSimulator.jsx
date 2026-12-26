@@ -95,7 +95,7 @@ function FrameSimulator() {
   const [currentNumber, setCurrentNumber] = useState("    ");
 
   const getServerUrl = () => {
-    let serverUrl = process.env.REACT_APP_SERVER_URL;
+    let serverUrl = import.meta.env.REACT_APP_SERVER_URL;
     if (serverUrl && !serverUrl.startsWith("http")) {
       const protocol = serverUrl.includes("localhost") ? "http" : "https";
       serverUrl = `${protocol}://${serverUrl}`;
@@ -183,7 +183,7 @@ function FrameSimulator() {
     fetchCurrentQuestion();
 
     // Connect to the WebSocket server
-    const serverUrl = process.env.REACT_APP_SERVER_URL;
+    const serverUrl = import.meta.env.REACT_APP_SERVER_URL;
 
     // Convert HTTP URL to WebSocket URL
     let websocketUrl = serverUrl;

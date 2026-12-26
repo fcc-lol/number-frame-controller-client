@@ -156,7 +156,7 @@ function QuestionProcessor() {
   const [questionHistory, setQuestionHistory] = useState([]);
 
   const getServerUrl = () => {
-    let serverUrl = process.env.REACT_APP_SERVER_URL;
+    let serverUrl = import.meta.env.REACT_APP_SERVER_URL;
     if (serverUrl && !serverUrl.startsWith("http")) {
       const protocol = serverUrl.includes("localhost") ? "http" : "https";
       serverUrl = `${protocol}://${serverUrl}`;
@@ -229,7 +229,7 @@ function QuestionProcessor() {
 
   // WebSocket setup for listening to number-update events
   useEffect(() => {
-    const serverUrl = process.env.REACT_APP_SERVER_URL;
+    const serverUrl = import.meta.env.REACT_APP_SERVER_URL;
 
     // Convert HTTP URL to WebSocket URL
     let websocketUrl = serverUrl;
